@@ -33,9 +33,9 @@ const features = [
   },
   {
     icon: MapPin,
-    title: "Advanced Place Discovery",
-    description: "Real-time search across 500+ cities with smart filtering, Google Maps integration, and AI-enhanced descriptions. Find restaurants, attractions, and hidden gems.",
-    highlight: "500+ cities covered"
+    title: "Discover Local Hidden Gems",
+    description: "Find secret local spots that only locals know! Real-time discovery of authentic restaurants, hidden attractions, and off-the-beaten-path experiences across 500+ cities worldwide.",
+    highlight: "Local insider secrets revealed"
   },
   {
     icon: Users,
@@ -110,12 +110,15 @@ function App() {
       <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
+            <button 
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+            >
               <div className="w-8 h-8 gradient-ocean rounded-lg flex items-center justify-center">
                 <Compass className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold font-heading text-foreground">TravelBuddy</span>
-            </div>
+            </button>
             
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
@@ -131,9 +134,6 @@ function App() {
               <button onClick={() => scrollToSection('download')} className="text-muted-foreground hover:text-foreground transition-colors">
                 Download
               </button>
-              <Button className="gradient-sunset text-white border-0 hover:opacity-90">
-                Get Started
-              </Button>
             </div>
 
             {/* Mobile Menu Button */}
@@ -165,9 +165,6 @@ function App() {
               <button onClick={() => scrollToSection('download')} className="block text-muted-foreground hover:text-foreground transition-colors">
                 Download
               </button>
-              <Button className="w-full gradient-sunset text-white border-0 hover:opacity-90">
-                Get Started
-              </Button>
             </div>
           </div>
         )}
@@ -187,11 +184,11 @@ function App() {
                 🤖 Powered by AI Intelligence
               </Badge>
               <h1 className="text-4xl lg:text-6xl font-bold font-heading text-foreground mb-6 leading-tight">
-                Your Smart
-                <span className="block">Travel Companion</span>
+                Travel & Discover
+                <span className="block text-primary">Hidden Local Gems</span>
               </h1>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Complete travel companion with AI trip planning, social community, real-time deals, offline maps, and personalized recommendations across 500+ cities worldwide.
+                Your ultimate travel guide to discover authentic local experiences, hidden restaurants, secret travel spots, and off-the-beaten-path adventures. Smart travel planning with local insider knowledge for unforgettable journeys.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button 
@@ -368,6 +365,87 @@ function App() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+      
+      {/* Local Places Highlight Section */}
+      <section className="py-20 gradient-hero">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-white">
+              <Badge className="mb-4 bg-white/20 text-white border-white/30">
+                🗺️ Local Discovery
+              </Badge>
+              <h2 className="text-3xl lg:text-5xl font-bold font-heading mb-6">
+                Explore like a
+                <span className="block">local insider</span>
+              </h2>
+              <p className="text-xl text-white/90 mb-8 leading-relaxed">
+                Discover authentic local experiences that tourists never find. Our AI connects you with hidden restaurants, secret viewpoints, and neighborhood gems recommended by locals.
+              </p>
+              
+              <div className="grid grid-cols-2 gap-6 mb-8">
+                <div className="bg-white/10 backdrop-blur-md rounded-xl p-4">
+                  <div className="text-2xl font-bold mb-1">10K+</div>
+                  <div className="text-sm text-white/80">Hidden Local Spots</div>
+                </div>
+                <div className="bg-white/10 backdrop-blur-md rounded-xl p-4">
+                  <div className="text-2xl font-bold mb-1">Real-time</div>
+                  <div className="text-sm text-white/80">Local Recommendations</div>
+                </div>
+              </div>
+              
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90">
+                <MapPin className="mr-2 w-5 h-5" />
+                Find Local Gems
+              </Button>
+            </div>
+            
+            <div className="relative">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6">
+                <h3 className="text-white font-semibold mb-4">🔍 Local Places Near You</h3>
+                
+                <div className="space-y-4">
+                  <div className="bg-white rounded-xl p-4 flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                      <span className="text-orange-600 font-bold">🍜</span>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-gray-800">Hidden Ramen Shop</h4>
+                      <p className="text-sm text-gray-500">Local favorite • 2 min walk</p>
+                    </div>
+                    <div className="text-yellow-500">⭐ 4.9</div>
+                  </div>
+                  
+                  <div className="bg-white rounded-xl p-4 flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                      <span className="text-green-600 font-bold">🌸</span>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-gray-800">Secret Garden View</h4>
+                      <p className="text-sm text-gray-500">Hidden spot • 5 min walk</p>
+                    </div>
+                    <div className="text-yellow-500">⭐ 4.8</div>
+                  </div>
+                  
+                  <div className="bg-white rounded-xl p-4 flex items-center space-x-3">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <span className="text-blue-600 font-bold">☕</span>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-semibold text-gray-800">Artisan Coffee Corner</h4>
+                      <p className="text-sm text-gray-500">Local roastery • 3 min walk</p>
+                    </div>
+                    <div className="text-yellow-500">⭐ 4.7</div>
+                  </div>
+                </div>
+                
+                <div className="mt-4 text-center">
+                  <span className="text-white/80 text-sm">+ 47 more local spots nearby</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
