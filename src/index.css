@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+
+@layer base {
+  * {
+    @apply border-border
+  }
+}
+
+:root {
+  /* Travel-themed color palette */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.15 0 0);
+  
+  --card: oklch(0.98 0.005 240);
+  --card-foreground: oklch(0.15 0 0);
+  
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  
+  /* Ocean Blue - Primary brand color */
+  --primary: oklch(0.55 0.2 240);
+  --primary-foreground: oklch(1 0 0);
+  
+  /* Coral - Adventure and warmth */
+  --secondary: oklch(0.7 0.18 30);
+  --secondary-foreground: oklch(1 0 0);
+  
+  /* Light neutral for subtle backgrounds */
+  --muted: oklch(0.97 0.005 240);
+  --muted-foreground: oklch(0.45 0.05 240);
+  
+  /* Emerald - Nature and discovery */
+  --accent: oklch(0.65 0.16 150);
+  --accent-foreground: oklch(1 0 0);
+  
+  /* Sunset Orange - CTA and high energy */
+  --destructive: oklch(0.62 0.23 25);
+  --destructive-foreground: oklch(1 0 0);
+  
+  /* Supporting colors */
+  --border: oklch(0.9 0.005 240);
+  --input: oklch(0.9 0.005 240);
+  --ring: oklch(0.55 0.2 240);
+  
+  /* Border radius for modern feel */
+  --radius: 0.75rem;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+  
+  /* Border radius system */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 3);
+  --radius-full: 9999px;
+}
+
+/* Custom animations for travel theme */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Custom utility classes */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s ease-out;
+}
+
+/* Gradient backgrounds */
+.gradient-ocean {
+  background: linear-gradient(135deg, oklch(0.55 0.2 240) 0%, oklch(0.65 0.16 150) 100%);
+}
+
+.gradient-sunset {
+  background: linear-gradient(135deg, oklch(0.75 0.15 60) 0%, oklch(0.7 0.18 30) 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, oklch(0.55 0.2 240) 0%, oklch(0.65 0.16 150) 50%, oklch(0.75 0.15 60) 100%);
+}
+
+/* Hero background pattern */
+.bg-hero-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, oklch(0.55 0.2 240 / 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, oklch(0.65 0.16 150 / 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 50% 10%, oklch(0.75 0.15 60 / 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, oklch(0.7 0.18 30 / 0.2) 0%, transparent 50%);
+  background-size: 600px 600px, 400px 400px, 800px 800px, 500px 500px;
+  background-position: 0% 0%, 100% 100%, 50% 0%, 0% 100%;
+  animation: floating-orbs 20s ease-in-out infinite;
+}
+
+@keyframes floating-orbs {
+  0%, 100% {
+    background-position: 0% 0%, 100% 100%, 50% 0%, 0% 100%;
+  }
+  25% {
+    background-position: 10% 10%, 90% 90%, 60% 10%, 10% 90%;
+  }
+  50% {
+    background-position: 20% 5%, 80% 95%, 70% 5%, 20% 85%;
+  }
+  75% {
+    background-position: 10% 15%, 90% 85%, 40% 15%, 10% 95%;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0.2 240);
+}
