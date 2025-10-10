@@ -1,4 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { LoadingSpinner } from './components/LoadingSpinner';
+import { NewsletterForm } from './components/NewsletterForm';
+import { FAQ } from './components/FAQ';
+import { Pricing } from './components/Pricing';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,27 +27,27 @@ import {
 const features = [
   {
     icon: Brain,
-    title: "AI-Powered Trip Planning",
-    description: "Create perfect itineraries in seconds with our intelligent trip planner that adapts to your preferences, weather, and local insights.",
-    highlight: "Generate day plans instantly"
+    title: "AI Trip Planner & Assistant",
+    description: "Advanced AI creates personalized itineraries, suggests activities based on weather and time, and provides intelligent travel recommendations with local insider tips.",
+    highlight: "Smart planning with AI"
   },
   {
     icon: MapPin,
-    title: "Smart Place Discovery",
-    description: "Discover hidden gems and popular attractions with real-time ratings, photos, and local tips powered by advanced place intelligence.",
-    highlight: "Find amazing spots nearby"
+    title: "Advanced Place Discovery",
+    description: "Real-time search across 500+ cities with smart filtering, Google Maps integration, and AI-enhanced descriptions. Find restaurants, attractions, and hidden gems.",
+    highlight: "500+ cities covered"
   },
   {
-    icon: Compass,
-    title: "Personalized Recommendations",
-    description: "Get context-aware suggestions based on time of day, weather conditions, your interests, and travel style preferences.",
-    highlight: "Tailored just for you"
+    icon: Users,
+    title: "Travel Community & Social",
+    description: "Instagram-style feed, stories, and social interactions. Follow travelers, share experiences, discover content through hashtags, and get inspired by the community.",
+    highlight: "Connect with travelers"
   },
   {
     icon: Globe,
-    title: "Offline-Ready Experience",
-    description: "Access your saved trips, favorites, and essential information even when you're off the grid or have limited connectivity.",
-    highlight: "Travel without limits"
+    title: "Deals & Offline Features",
+    description: "Access real-time deals from local businesses, offline trip data, emergency services, and comprehensive travel statistics with achievement badges.",
+    highlight: "Save money & travel offline"
   }
 ];
 
@@ -81,6 +85,7 @@ const stats = [
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -92,6 +97,11 @@ function App() {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     setIsMenuOpen(false);
+  };
+
+  const handleDownload = () => {
+    setIsDownloading(true);
+    setTimeout(() => setIsDownloading(false), 2000);
   };
 
   return (
@@ -112,8 +122,11 @@ function App() {
               <button onClick={() => scrollToSection('features')} className="text-muted-foreground hover:text-foreground transition-colors">
                 Features
               </button>
-              <button onClick={() => scrollToSection('testimonials')} className="text-muted-foreground hover:text-foreground transition-colors">
-                Reviews
+              <button onClick={() => scrollToSection('pricing')} className="text-muted-foreground hover:text-foreground transition-colors">
+                Pricing
+              </button>
+              <button onClick={() => scrollToSection('faq')} className="text-muted-foreground hover:text-foreground transition-colors">
+                FAQ
               </button>
               <button onClick={() => scrollToSection('download')} className="text-muted-foreground hover:text-foreground transition-colors">
                 Download
@@ -139,6 +152,12 @@ function App() {
             <div className="px-4 py-4 space-y-4">
               <button onClick={() => scrollToSection('features')} className="block text-muted-foreground hover:text-foreground transition-colors">
                 Features
+              </button>
+              <button onClick={() => scrollToSection('pricing')} className="block text-muted-foreground hover:text-foreground transition-colors">
+                Pricing
+              </button>
+              <button onClick={() => scrollToSection('faq')} className="block text-muted-foreground hover:text-foreground transition-colors">
+                FAQ
               </button>
               <button onClick={() => scrollToSection('testimonials')} className="block text-muted-foreground hover:text-foreground transition-colors">
                 Reviews
@@ -172,12 +191,20 @@ function App() {
                 <span className="block">Travel Companion</span>
               </h1>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Discover amazing places, plan perfect trips, and explore the world like a local with AI-powered recommendations and personalized itineraries.
+                Complete travel companion with AI trip planning, social community, real-time deals, offline maps, and personalized recommendations across 500+ cities worldwide.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="gradient-sunset text-white border-0 hover:opacity-90 group">
-                  Download Now
-                  <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <Button 
+                  size="lg" 
+                  className="gradient-sunset text-white border-0 hover:opacity-90 group"
+                  onClick={handleDownload}
+                  disabled={isDownloading}
+                >
+                  {isDownloading ? (
+                    <><LoadingSpinner size="sm" className="mr-2" /> Downloading...</>
+                  ) : (
+                    <>Download Now <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" /></>
+                  )}
                 </Button>
                 <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                   <Camera className="mr-2 w-4 h-4" />
@@ -315,14 +342,14 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 animate-fade-up">
             <Badge className="mb-4 bg-accent/10 text-accent border-accent/20">
-              ✨ Smart Features
+              🚀 Complete Travel Platform
             </Badge>
             <h2 className="text-3xl lg:text-5xl font-bold font-heading text-foreground mb-6">
-              Everything you need for
-              <span className="block text-primary">perfect travel</span>
+              All-in-one travel
+              <span className="block text-primary">companion app</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              From AI-powered trip planning to smart place discovery, TravelBuddy combines cutting-edge technology with local insights to make every journey unforgettable.
+              Advanced AI planning, vibrant travel community, exclusive deals, offline maps, emergency services, and comprehensive travel management across 500+ cities worldwide.
             </p>
           </div>
 
@@ -348,6 +375,45 @@ function App() {
           </div>
         </div>
       </section>
+      
+      {/* Pricing Section */}
+      <section id="pricing" className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 animate-fade-up">
+            <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
+              💰 Simple Pricing
+            </Badge>
+            <h2 className="text-3xl lg:text-5xl font-bold font-heading text-foreground mb-6">
+              Choose your
+              <span className="block text-primary">travel plan</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Start free and upgrade as you explore more. All plans include our core AI-powered trip planning features.
+            </p>
+          </div>
+          
+          <Pricing />
+        </div>
+      </section>
+      
+      {/* Newsletter Section */}
+      <section className="py-20 bg-muted/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="animate-fade-up">
+            <h2 className="text-3xl lg:text-4xl font-bold font-heading text-foreground mb-4">
+              Stay updated with travel tips
+            </h2>
+            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Get the latest travel insights, destination guides, and exclusive features delivered to your inbox.
+            </p>
+            
+            <div className="flex justify-center">
+              <NewsletterForm />
+            </div>
+          </div>
+        </div>
+      </section>
+      
       {/* Testimonials Section */}
       <section id="testimonials" className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -408,7 +474,7 @@ function App() {
               <span className="block">today</span>
             </h2>
             <p className="text-xl text-white/90 mb-12 max-w-2xl mx-auto">
-              Join hundreds of thousands of travelers who trust TravelBuddy to make their journeys extraordinary. Available for iOS and Android.
+              Join the travel community with AI planning, social features, real-time deals, and offline maps. Complete travel companion for 500+ cities worldwide.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -430,6 +496,27 @@ function App() {
           </div>
         </div>
       </section>
+      
+      {/* FAQ Section */}
+      <section id="faq" className="py-20 bg-muted/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 animate-fade-up">
+            <Badge className="mb-4 bg-accent/10 text-accent border-accent/20">
+              ❓ Got Questions?
+            </Badge>
+            <h2 className="text-3xl lg:text-5xl font-bold font-heading text-foreground mb-6">
+              Frequently asked
+              <span className="block text-accent">questions</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Everything you need to know about TravelBuddy and how it can transform your travel planning experience.
+            </p>
+          </div>
+          
+          <FAQ />
+        </div>
+      </section>
+      
       {/* Footer */}
       <footer className="bg-card border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
