@@ -206,10 +206,6 @@ function App() {
                     <>Download Now <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" /></>
                   )}
                 </Button>
-                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                  <Camera className="mr-2 w-4 h-4" />
-                  See Demo
-                </Button>
               </div>
               
               {/* Stats */}
