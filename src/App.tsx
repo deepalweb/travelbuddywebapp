@@ -416,9 +416,11 @@ function App() {
                 <Download className="mr-2 w-5 h-5 group-hover:animate-bounce" />
                 Download for iOS
               </Button>
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90 min-w-48 group">
-                <Download className="mr-2 w-5 h-5 group-hover:animate-bounce" />
-                Download for Android
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90 min-w-48 group" asChild>
+                <a href="https://drive.google.com/file/d/1Ty8FsX91rk6RpaK1rBiR48_wFwchipDi/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                  <Download className="mr-2 w-5 h-5 group-hover:animate-bounce" />
+                  Download for Android
+                </a>
               </Button>
             </div>
 
