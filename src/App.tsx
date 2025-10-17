@@ -557,7 +557,7 @@ function App() {
                 Download for iOS
               </Button>
               <Button size="lg" className="bg-white text-primary hover:bg-white/90 min-w-48 group" asChild>
-                <a href="https://drive.google.com/file/d/1QA-LVAoIRKZp66hup_kz0gYqCeKys9_v/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <a href="https://drive.google.com/file/d/1w2qNsg32V9rIn-CqDCG0RsDQGAIyOjtz/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                   <Download className="mr-2 w-5 h-5 group-hover:animate-bounce" />
                   Download for Android
                 </a>
